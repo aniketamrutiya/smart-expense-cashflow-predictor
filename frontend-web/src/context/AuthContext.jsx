@@ -28,19 +28,8 @@ export function AuthProvider({ children }) {
     loadMe();
   }, []);
 
-  const login = async (email, password) => {
-    const { data } = await api.post("/api/auth/login", { email, password });
-    localStorage.setItem("token", data.token);
-    setUser(data.user);
-  };
-
-  const register = async (name, email, password, baseCurrency = "INR") => {
-    const { data } = await api.post("/api/auth/register", {
-      name,
-      email,
-      password,
-      baseCurrency,
-    });
+  const loginWithGoogle = async (credential) => {
+    const { data } = await api.post("/api/auth/google", { credential });
     localStorage.setItem("token", data.token);
     setUser(data.user);
   };
@@ -51,7 +40,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, loginWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );
