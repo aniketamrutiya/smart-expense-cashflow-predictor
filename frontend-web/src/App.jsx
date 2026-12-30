@@ -5,7 +5,7 @@ import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import TransactionsPage from "./pages/TransactionsPage";
 
-export default function App() {
+export default function App() {     
   return (
     <AuthProvider>
       <BrowserRouter>

@@ -14,6 +14,7 @@ import {
 import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import Layout from "../components/Layout";
+import BudgetsPanel from "../components/BudgetsPanel";
 
 const cardStyle = {
   background: "#ffffff",
@@ -94,7 +95,14 @@ export default function DashboardPage() {
 
   return (
     <Layout>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 20,
+        }}
+      >
         <div>
           <h1 style={{ margin: 0, fontSize: 24 }}>Dashboard</h1>
           <p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 14 }}>
@@ -122,7 +130,14 @@ export default function DashboardPage() {
         <p style={{ color: "#64748b" }}>Loading charts...</p>
       ) : (
         <>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16, marginBottom: 20 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              gap: 16,
+              marginBottom: 20,
+            }}
+          >
             <div style={cardStyle}>
               <div style={{ fontSize: 12, color: "#64748b" }}>Total Income</div>
               <div style={{ fontSize: 22, fontWeight: 700, color: "#15803d", marginTop: 6 }}>
@@ -143,7 +158,14 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 16, marginBottom: 20 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "2fr 1fr",
+              gap: 16,
+              marginBottom: 20,
+            }}
+          >
             <div style={cardStyle}>
               <h3 style={{ margin: "0 0 12px", fontSize: 16 }}>Cash-Flow Over Time</h3>
               <div style={{ height: 280 }}>
@@ -183,7 +205,13 @@ export default function DashboardPage() {
             ) : (
               <table width="100%" cellPadding="8" style={{ borderCollapse: "collapse", fontSize: 14 }}>
                 <thead>
-                  <tr style={{ borderBottom: "1px solid #e2e8f0", textAlign: "left", color: "#64748b" }}>
+                  <tr
+                    style={{
+                      borderBottom: "1px solid #e2e8f0",
+                      textAlign: "left",
+                      color: "#64748b",
+                    }}
+                  >
                     <th>Description</th>
                     <th>Category</th>
                     <th>Type</th>
@@ -204,6 +232,10 @@ export default function DashboardPage() {
                 </tbody>
               </table>
             )}
+          </div>
+
+          <div style={{ marginTop: 20 }}>
+            <BudgetsPanel baseCurrency={baseCurrency} refreshKey={transactions.length} />
           </div>
         </>
       )}
