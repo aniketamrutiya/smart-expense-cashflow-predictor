@@ -15,6 +15,7 @@ import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import Layout from "../components/Layout";
 import BudgetsPanel from "../components/BudgetsPanel";
+import AnomaliesPanel from "../components/AnomaliesPanel";
 
 const cardStyle = {
   background: "#ffffff",
@@ -234,8 +235,9 @@ export default function DashboardPage() {
             )}
           </div>
 
-          <div style={{ marginTop: 20 }}>
+          <div style={{ marginTop: 20, display: "grid", gap: 20 }}>
             <BudgetsPanel baseCurrency={baseCurrency} refreshKey={transactions.length} />
+            <AnomaliesPanel baseCurrency={baseCurrency} refreshKey={transactions.length} />
           </div>
         </>
       )}
