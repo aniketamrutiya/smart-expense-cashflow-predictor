@@ -14,6 +14,7 @@ app.use(express.json());
 const authRoutes = require("./routes/authRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
 
+
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
 
@@ -30,5 +31,8 @@ const startServer = async () => {
     console.log(`Server running on port ${PORT}`);
   });
 };
+
+const budgetRoutes = require("./routes/budgetRoutes");
+app.use("/api/budgets", budgetRoutes); 
 
 startServer();

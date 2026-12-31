@@ -1,0 +1,13 @@
+
+backend/.env
+frontend-web/.env
+
+__pycache__/
+*.pyc
+.vscode/
+.venv/
+
+__pycache__/
+*.pyc
+.vscode/
+.venv/
